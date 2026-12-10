@@ -320,10 +320,12 @@ main{flex:1}
 .mini-stones .ms.grow{transform:scale(1.25)}
 .mini-stones .ms+.ms{margin-inline-start:26px}
 .chipcount{
-  display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
-  color:#fff;border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  color:#fff;border-radius:999px;padding:5px 16px 5px 7px;font-size:.9rem;font-weight:600;
 }
 .chipcount .mono{color:var(--amber)}
+.chipcount > svg{width:30px;height:30px;flex:none}
+[dir="rtl"] .chipcount{padding:5px 7px 5px 16px}
 
 /* ---------- ladder (stepping stones) ---------- */
 .laddercard{margin-top:22px}
@@ -493,6 +495,7 @@ html[lang="ar"] .tbl th{text-transform:none;font-family:inherit;font-size:.85rem
 .pricebox .big{font-family:var(--mono);font-size:clamp(1.9rem,5vw,2.6rem);color:var(--amber);direction:ltr;display:inline-block;margin:4px 0 10px}
 .pricebox .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:.92rem;border-top:1px dashed rgba(255,255,255,.25);padding-top:14px}
 .pricebox .rows div b{display:block;font-family:var(--mono);font-size:1.05rem;color:#fff;direction:ltr;unicode-bidi:isolate}
+.pricebox .rows small{display:block;font-size:.72rem;color:rgba(255,255,255,.62);font-weight:400;margin-top:2px}
 .pricebox .rows div span{color:rgba(255,255,255,.75);font-size:.82rem}
 @media (max-width:560px){.pricebox .rows{grid-template-columns:1fr}}
 .formula{
@@ -733,6 +736,7 @@ const I18N_EN = {
   hero_sample: "Try a sample idea",
   hero_progress: "{n} of 10 rungs done",
   hero_continue: "Continue — rung {n}: {title}",
+  hero_view_card: "Open my achievement card",
   hero_grownups: "Made for young makers, built with guardians in mind: nothing is published, no payments are taken, and everything you type stays on this device.",
   // ---- ladder ----
   ladder_title: "My ladder — ten rungs",
@@ -825,9 +829,9 @@ const I18N_EN = {
   r1_age_l: "How old are you? (Choose your age group)",
   r1_age_h: "RIFAD uses this to adjust guidance. We never publish your age or birth date.",
   age_u10: "Under 10", age_u10_s: "Grown-up hands-on help",
-  age_1012: "10–12", age_1012_s: "Practising with close support",
-  age_1315: "13–15", age_1315_s: "Building independence",
-  age_1618: "16–18", age_1618_s: "Nearly self-led, guardian still in charge",
+  age_1012: "10-12", age_1012_s: "Practising with close support",
+  age_1315: "13-15", age_1315_s: "Building independence",
+  age_1618: "16-18", age_1618_s: "Nearly self-led, guardian still in charge",
   age_note_u10: "At this age, your guardian handles money and customers with you — you are the maker and the face.",
   age_note_1012: "You can run the stall with your adult co-host right beside you, and count the money together.",
   age_note_1315: "You can lead the whole project; your guardian approves plans and keeps the money decisions.",
@@ -889,6 +893,7 @@ const I18N_EN = {
   r3_out_full: "Full cost per unit",
   r3_out_margin: "Margin you chose",
   r3_out_profit: "You earn per unit",
+  r3_profit_hint: "after materials and packaging",
   r3_out_breakeven: "Break-even point",
   r3_units_short: "units",
   r3_out_batchprofit: "Profit if the whole batch sells",
@@ -936,7 +941,7 @@ const I18N_EN = {
   sf2: "Ingredients fresh, dates checked, nothing expired",
   sf2_s: "Check expiry dates with your guardian and sniff-test dairy.",
   sf3: "Perishable ingredients were kept cold the whole time",
-  sf3_s: "Fridge between 1–4°C; a cooled box with ice packs for transport.",
+  sf3_s: "Fridge between 1-4°C; a cooled box with ice packs for transport.",
   sf4: "Everything cooked or baked is fully cooked and cooled before packing",
   sf4_s: "No warm packing — steam makes packs soggy and unsafe.",
   sf5: "No raw egg or unpasteurised dairy in the recipe",
@@ -986,6 +991,7 @@ const I18N_EN = {
   label_store_p: "e.g. Keep in a cool, dry place · best within 5 days",
   label_net_l: "Net weight / quantity",
   label_net_p: "e.g. 6 pieces · about 180 g",
+  label_price: "Price",
   label_show_price: "Show my price on the label",
   label_build: "Build my label",
   label_all_line: "Contains:",
@@ -1060,7 +1066,7 @@ const I18N_EN = {
   ev1_facts: [
     "The first family-heritage festival in Abu Dhabi dedicated to children's entrepreneurship, organised by Emirati designer Mona Al Mansouri with the Tahaqeem Amnia foundation, timed with the UAE Year of the Family 2026.",
     "Its children's market section, “التاجر الهامور” (The Little Hawamir Trader), hosted about 43 young merchants under the slogan “التاجر الصغير اليوم.. هامور الغد”.",
-    "Held at Emirates Palace Mandarin Oriental, Abu Dhabi; the second season (“Generations Forum”) was announced for 13–15 November 2026, 3pm–midnight.",
+    "Held at Emirates Palace Mandarin Oriental, Abu Dhabi; the second season (“Generations Forum”) was announced for 13-15 November 2026, 3pm–midnight.",
     "Children as young as 9 and 11 presented their own fashion collections — young makers of many ages took part.",
     "“Hammour” means a big trader — “you are a hammour: big in your ambition.”",
   ],
@@ -1078,7 +1084,7 @@ const I18N_EN = {
   ev3_tag: "Abu Dhabi — Qasr Al Hosn",
   ev3_facts: [
     "Abu Dhabi's heritage and culture festival at the Al Hosn site, programmed by the Department of Culture and Tourism – Abu Dhabi.",
-    "Recent editions ran daily mid-January to early February, from late afternoon into the night; the next edition is announced for 15–30 January 2027.",
+    "Recent editions ran daily mid-January to early February, from late afternoon into the night; the next edition is announced for 15-30 January 2027.",
     "It hosts maker and entrepreneur stalls, and vendor applications open on official channels before each edition.",
     "Entry is ticketed for visitors (about AED 35 adults / AED 15 children in a past edition) — selling conditions are set by the organiser, not by ticket prices.",
   ],
@@ -1107,7 +1113,7 @@ const I18N_EN = {
   q2_why: "The festival is family-heritage themed: food, crafts, fashion, falconry — nothing unsafe or embarrassing.",
   q3: "Can my named adult co-host be beside me for the whole event?",
   q3_why: "It is a family festival; children present with their families around them.",
-  q4: "Can I keep a stall alive for a long festival day (3–5 hours)?",
+  q4: "Can I keep a stall alive for a long festival day (3-5 hours)?",
   q4_why: "Festival programmes run from afternoon to midnight — stamina is part of trading.",
   q5: "Do I have price labels and enough stock for a crowd?",
   q5_why: "About 43 young merchants served hundreds of visitors — small stock sells out fast.",
@@ -1124,7 +1130,7 @@ const I18N_EN = {
   r9_need_ack: "Tick the understanding line to complete this rung.",
   // ---- rung 10 ----
   r10_intro: "You climbed all ten rungs — idea, plan, honest prices, guardian consent, safety, practice, feedback, rules and event readiness. That is more than most adults ever do. Unlock your share card below.",
-  r10_gated: "The share card unlocks when rungs 1–9 are complete. {n} of 9 are done — the ladder above shows what is left.",
+  r10_gated: "The share card unlocks when rungs 1-9 are complete. {n} of 9 are done — the ladder above shows what is left.",
   r10_unlocked: "Your achievement card is unlocked. It carries only your first name, your project and your age group — never contact details or exact age.",
   r10_card_t: "My achievement card",
   r10_download: "Download card (PNG)",
@@ -1178,6 +1184,7 @@ const I18N_AR = {
   hero_sample: "جرّب فكرة نموذجية",
   hero_progress: "{n} من 10 درجات مكتملة",
   hero_continue: "أكمِل — الدرجة {n}: {title}",
+  hero_view_card: "افتح بطاقة إنجازي",
   hero_grownups: "صُمّم للصنّاع الصغار، وبوعي كامل بدور الأهل: لا ننشر شيئًا، ولا نتلقّى أي مدفوعات، وكل ما تكتبه يبقى على جهازك هذا فقط.",
   // ---- ladder ----
   ladder_title: "سُلّمي — عشر درجات",
@@ -1270,9 +1277,9 @@ const I18N_AR = {
   r1_age_l: "كم عمرك؟ (اختر فئتك العمرية)",
   r1_age_h: "يستخدم «رفاد» هذه الفئة لضبط الإرشادات، ولا ينشر عمرك أو تاريخ ميلادك أبدًا.",
   age_u10: "أقل من 10", age_u10_s: "بمساعدة مباشرة من الكبار",
-  age_1012: "10–12", age_1012_s: "تدريب بدعم قريب",
-  age_1315: "13–15", age_1315_s: "بناء الاستقلالية",
-  age_1618: "16–18", age_1618_s: "شبه مستقل، وولي الأمر يبقى مسؤولًا",
+  age_1012: "10-12", age_1012_s: "تدريب بدعم قريب",
+  age_1315: "13-15", age_1315_s: "بناء الاستقلالية",
+  age_1618: "16-18", age_1618_s: "شبه مستقل، وولي الأمر يبقى مسؤولًا",
   age_note_u10: "في هذا العمر يتولى ولي الأمر المال والزبائن معك — وأنت الصانع والوجه المبتسم.",
   age_note_1012: "تستطيع إدارة الجناح وأمينك المرافق بجوارك، وتعدّون المال معًا.",
   age_note_1315: "تستطيع قيادة المشروع كاملًا؛ وولي الأمر يوافق على الخطط ويقرر في المال.",
@@ -1334,6 +1341,7 @@ const I18N_AR = {
   r3_out_full: "التكلفة الكاملة للوحدة",
   r3_out_margin: "الهامش الذي اخترته",
   r3_out_profit: "تربح لكل وحدة",
+  r3_profit_hint: "بعد المواد والتغليف",
   r3_out_breakeven: "نقطة التعادل",
   r3_units_short: "وحدة",
   r3_out_batchprofit: "الربح إن تُباعت الدفعة كاملة",
@@ -1381,7 +1389,7 @@ const I18N_AR = {
   sf2: "المكونات طازجة، والتواريخ مفحوصة، ولا شيء منتهي",
   sf2_s: "افحص تواريخ الانتهاء مع ولي الأمر، وذُق الألبان قبل الاستخدام.",
   sf3: "المكونات سريعة التلف بقيت باردة طوال الوقت",
-  sf3_s: "ثلاجة بين 1–4°م، وصندوق مبرّد مع مخارج ثلج للتنقل.",
+  sf3_s: "ثلاجة بين 1-4°م، وصندوق مبرّد مع مخارج ثلج للتنقل.",
   sf4: "كل ما طُبخ أو خُبز ناضج تمامًا وبرد قبل التغليف",
   sf4_s: "لا تغليف وهو ساخن — البخار يفسد العبوة ويجعلها غير آمنة.",
   sf5: "لا بيض نيئ ولا ألبان غير مبسترة في الوصفة",
@@ -1431,6 +1439,7 @@ const I18N_AR = {
   label_store_p: "مثال: يُحفظ في مكان بارد وجاف · الأفضل خلال 5 أيام",
   label_net_l: "الوزن/الكمية الصافية",
   label_net_p: "مثال: 6 قطع · نحو 180 غ",
+  label_price: "السعر",
   label_show_price: "أظهر سعري على الملصق",
   label_build: "جهّز ملصقي",
   label_all_line: "يحتوي على:",
@@ -1505,7 +1514,7 @@ const I18N_AR = {
   ev1_facts: [
     "أول مهرجان عائلي تراثي في أبوظبي مخصص لريادة الأعمال لدى الأطفال، ينظمه المصمم الإماراتي منى المنصوري مع مؤسسة تحقيق أمنية، بالتزامن مع عام الأسرة 2026.",
     "قسم سوق الأطفال «التاجر الهامور» استضاف نحو 43 تاجرًا صغيرًا تحت شعار «التاجر الصغير اليوم.. هامور الغد».",
-    "أُقيم في قصر الإمارات ماندارين أورينت بأبوظبي؛ وأُعلن عن موسمه الثاني («ملتقى الأجيال») يومي 13–15 نوفمبر 2026، من 3 عصرًا حتى منتصف الليل.",
+    "أُقيم في قصر الإمارات ماندارين أورينت بأبوظبي؛ وأُعلن عن موسمه الثاني («ملتقى الأجيال») يومي 13-15 نوفمبر 2026، من 3 عصرًا حتى منتصف الليل.",
     "أطفال بعمر 9 و11 عامًا قدّموا تشكيلات أزياء من تصميمهم — صنّاع صغار من أعمار متعددة شاركوا.",
     "«الهامور» يعني التاجر الكبير — «أنت هامور: كبير بطموحك».",
   ],
@@ -1523,7 +1532,7 @@ const I18N_AR = {
   ev3_tag: "أبوظبي — قصر الحصن",
   ev3_facts: [
     "مهرجان التراث والثقافة في أبوظبي على موقع الحصن، ببرمجة من دائرة الثقافة والسياحة – أبوظبي.",
-    "أقيمت دورات حديثة يوميًا من منتصف يناير إلى مطلع فبراير، من العصر حتى منتصف الليل؛ وأُعلن عن الدورة القادمة 15–30 يناير 2027.",
+    "أقيمت دورات حديثة يوميًا من منتصف يناير إلى مطلع فبراير، من العصر حتى منتصف الليل؛ وأُعلن عن الدورة القادمة 15-30 يناير 2027.",
     "يستضيف أجنحة الصنّاع ورواد الأعمال، ويُعلن التقديم للبائعين على القنوات الرسمية قبل كل دورة.",
     "الدخول للزوار بتذاكر (نحو 35 درهمًا للكبار و15 للصغار في دورة سابقة) — أما شروط البيع فيحددها المنظّم وليست أسعار التذاكر.",
   ],
@@ -1552,7 +1561,7 @@ const I18N_AR = {
   q2_why: "المهرجان عائلي تراثي: أكل وحِرَف وأزياء وصقار — لا شيء غير آمن أو محرج.",
   q3: "هل يستطيع أميني المرافق أن يكون بجانبي طوال الفعالية؟",
   q3_why: "المهرجان عائلي؛ الأطفال يشاركون بأسرهم حولهم.",
-  q4: "هل أصمد في جناح يوم فعالية طويل (3–5 ساعات)؟",
+  q4: "هل أصمد في جناح يوم فعالية طويل (3-5 ساعات)؟",
   q4_why: "برامج المهرجان تمتد من العصر حتى منتصف الليل — التحمل جزء من التجارة.",
   q5: "هل ملصقات أسعاري جاهزة ومخزوني كافٍ لحشد؟",
   q5_why: "نحو 43 تاجرًا صغيرًا خدموا مئات الزوار — المخزون الصغير ينفد بسرعة.",
@@ -1569,7 +1578,7 @@ const I18N_AR = {
   r9_need_ack: "علّم سطر الفهم لإكمال هذه الدرجة.",
   // ---- rung 10 ----
   r10_intro: "صعدت الدرجات العشر كلها — الفكرة، الخطة، الأسعار الصادقة، موافقة ولي الأمر، السلامة، التدريب، الملاحظات، القواعد، وجاهزية الفعاليات. هذا أكثر مما يفعله معظم الكبار. افتح بطاقتك أدناه.",
-  r10_gated: "تُفتح بطاقة المشاركة عند إكمال الدرجات 1–9. أُنجز {n} من 9 — السُلّم أعلاه يظهر المتبقي.",
+  r10_gated: "تُفتح بطاقة المشاركة عند إكمال الدرجات 1-9. أُنجز {n} من 9 — السُلّم أعلاه يظهر المتبقي.",
   r10_unlocked: "بطاقة إنجازك مفتوحة. تحمل اسمك الأول ومشروعك وفئتك العمرية فقط — بلا أي بيانات تواصل أو عمرك الدقيق.",
   r10_card_t: "بطاقة إنجازي",
   r10_download: "تنزيل البطاقة (PNG)",
@@ -1605,6 +1614,72 @@ const I18N_AR = {
   pc_disc: "«رفاد» أداة تدريب. هذا الملخص يوثّق حوارًا عائليًا، وليس رخصة أو تصريحًا أو تسجيلًا في فعالية. يظل أولياء الأمور مسؤولين عن التقديم والتصاريح الرسمية.",
 };
 
+/* ---------- bilingual plan draft templates (used by draftPlan) ---------- */
+const PLAN_DRAFTS = {
+  en: {
+    customers: {
+      food: "Families and neighbours in Al Dhannah looking for homemade treats.",
+      drinks: "Anyone walking through the market on a warm afternoon — kids and parents alike.",
+      crafts: "Visitors who love handmade gifts, from children to grandparents.",
+      plants: "Home gardeners and families who want fresh herbs on the windowsill.",
+      preloved: "Collectors, students and families hunting for a good story at a fair price.",
+      services: "Event guests who want a small, memorable touch — done safely and quickly.",
+      other: "Neighbours and market visitors who like something different.",
+    },
+    special: {
+      food: "Made at home in small batches, fresh the day of the market — never stored for weeks.",
+      drinks: "Made to order in front of the customer, exactly the sweetness they ask for.",
+      crafts: "Every piece is slightly different — no two are identical, and that is the point.",
+      plants: "Grown at home from cuttings, with tips from my family garden in Al Dhafra.",
+      preloved: "Every item is cleaned, repaired where needed, and sold with its story.",
+      services: "Quick, tidy and done with safe, clean tools — with my adult co-host beside me.",
+      other: "It comes from what my family already does well.",
+    },
+    materials: {
+      food: "Ingredients from the local supermarket, baking tools, sticker labels and paper bags.",
+      drinks: "Cups, straws, ice box, fresh milk/lemon/sugar, a clean serving table.",
+      crafts: "Beads, thread, glue, small boxes for display and transport.",
+      plants: "Pots, soil, seedlings, watering bottle, care instructions cards.",
+      preloved: "Cleaning supplies, small repair tools, a display cloth.",
+      services: "Henna cones / wrapping paper / face paints (cosmetic-grade), wipes, a small mirror.",
+      other: "Whatever my project needs, listed honestly so my costs are real.",
+    },
+    place: "My first sale will be a small, familiar place — a family gathering or a neighbourhood market in Al Dhannah — with my adult co-host beside me.",
+    helper: "My guardian will name the adult co-host at rung 4; the co-host stays with me the whole time and handles the money with me.",
+  },
+  ar: {
+    customers: {
+      food: "عائلات وجيران في الظنّة يبحثون عن حلويات منزلية طازجة.",
+      drinks: "كل من يمرّ بالسوق في عصر حار — صغار وكبار على حد سواء.",
+      crafts: "زوار يحبون الهدايا اليدوية، من الصغار إلى الأجداد.",
+      plants: "هواة النباتات والعائلات التي تريد أعشابًا طازجة على عتبة النافذة.",
+      preloved: "جامعون وطلاب وعائلات يبحثون عن قطعة بحكاية جيدة بسعر عادل.",
+      services: "ضيوف فعاليات يريدون لمسة صغيرة لا تُنسى — تُنفَّذ بأمان وسرعة.",
+      other: "جيران وزوار سوق يحبون شيئًا مختلفًا.",
+    },
+    special: {
+      food: "أصنعها في المنزل بكميات صغيرة، طازجة يوم السوق — لا تُخزَّن لأسابيع.",
+      drinks: "أحضّرها أمام الزبون وبمقدار الحلاوة الذي يطلبه بالضبط.",
+      crafts: "كل قطعة مختلفة قليلًا — لا قطعتان متطابقتان، وهذا هو المقصد.",
+      plants: "مزروعة في المنزل من عُقل، مع نصائح من حديقة عائلتي في الظفرة.",
+      preloved: "كل قطعة تُنظَّف وتُصلَّح حيث يلزم، وتُباع مع حكايتها.",
+      services: "سريع ومرتّب وبأدوات نظيفة وآمنة — وأميني المرافق بجانبي.",
+      other: "يأتي من ما تجيده عائلتي أصلًا.",
+    },
+    materials: {
+      food: "مكونات من بقالة الحي، أدوات خَبز، ملصقات لاصقة وأكياس ورقية.",
+      drinks: "أكواب، شراطيم، صندوق ثلج، حليب/ليمون/سكر طازج، طاولة تقديم نظيفة.",
+      crafts: "خرز وخيوط وصمغ، وعلب صغيرة للعرض والتنقّل.",
+      plants: "أصص وتربة وشتلات، ومرشّة ماء، وبطاقات إرشادات العناية.",
+      preloved: "مستلزمات تنظيف، أدوات إصلاح صغيرة، قماشة للعرض.",
+      services: "حناء أو ورق تغليف أو ألوان تجميلية آمنة، مناديل، مرآة صغيرة.",
+      other: "ما يحتاجه مشروعي، مُدرجًا بصدق حتى تبقى تكاليفي حقيقية.",
+    },
+    place: "أول بيع لي سيكون في مكان صغير مألوف — حفل عائلي أو سوق حي في الظنّة — وأميني المرافق بجانبي.",
+    helper: "سيحدّد ولي الأمر اسم الأمين المرافق في الدرجة 4؛ ويبقى بجانبي طوال الوقت ويتعامل مع المال معي.",
+  },
+};
+
 /* ===================== Core: state, i18n, calc, shared UI ===================== */
 "use strict";
 
@@ -1623,6 +1698,8 @@ const IC = {
   copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8L12 2z"/></svg>',
+  /* "الدرجات الموصى به" — the ten-rung journey ladder as ascending bars in a dark disc */
+  rungs: '<svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="rgba(1,24,19,.35)"/><rect x="13" y="25" width="5.5" height="9" rx="2.75" fill="var(--amber,#F2A93B)"/><rect x="21.25" y="19" width="5.5" height="15" rx="2.75" fill="var(--amber,#F2A93B)"/><rect x="29.5" y="12" width="5.5" height="22" rx="2.75" fill="var(--amber,#F2A93B)"/><circle cx="32.25" cy="6.5" r="3" fill="var(--amber,#F2A93B)"/></svg>',
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9C.8 8.5 3 4.5 7 4.5c2.2 0 4 1.2 5 3 1-1.8 2.8-3 5-3 4 0 6.2 4 4.5 7.5C19 16.5 12 21 12 21z"/></svg>',
   eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>',
@@ -1721,36 +1798,14 @@ const PLAN_FIELDS = ["product","customers","special","materials","place","helper
 function draftPlan(){
   const cat = S.idea.category;
   const d = S.idea.desc.trim();
-  const catTxt = {
-    food: tl("cat_food")[0], drinks: tl("cat_drinks")[0], crafts: tl("cat_crafts")[0],
-    plants: tl("cat_plants")[0], preloved: tl("cat_preloved")[0], services: tl("cat_services")[0],
-    other: tl("cat_other")[0],
-  }[cat] || "";
+  const D = S.lang === "ar" ? PLAN_DRAFTS.ar : PLAN_DRAFTS.en;
   const p = {};
   p.product = S.idea.name.trim() ? S.idea.name.trim() + " — " + d : d;
-  p.customers = { food:"Families and neighbours in Al Dhannah looking for fresh homemade treats.",
-    drinks:"Anyone walking through the market on a warm afternoon — kids and parents alike.",
-    crafts:"Visitors who love handmade gifts, from children to grandparents.",
-    plants:"Home gardeners and families who want fresh herbs on the windowsill.",
-    preloved:"Collectors, students and families hunting for a good story at a fair price.",
-    services:"Event guests who want a small, memorable touch — done safely and quickly.",
-    other:"Neighbours and market visitors who like something different." }[cat] || "";
-  p.special = { food:"Made at home in small batches, fresh the day of the market — never stored for weeks.",
-    drinks:"Made to order in front of the customer, exactly the sweetness they ask for.",
-    crafts:"Every piece is slightly different — no two are identical, and that is the point.",
-    plants:"Grown at home from cuttings, with tips from my family garden in Al Dhafra.",
-    preloved:"Every item is cleaned, repaired where needed, and sold with its story.",
-    services:"Quick, tidy and done with safe, clean tools — with my adult co-host beside me.",
-    other:"It comes from what my family already does well." }[cat] || "";
-  p.materials = { food:"Ingredients from the local supermarket, baking tools, sticker labels and paper bags.",
-    drinks:"Cups, straws, ice box, fresh milk/lemon/sugar, a clean serving table.",
-    crafts:"Beads, thread, glue, small boxes for display and transport.",
-    plants:"Pots, soil, seedlings, watering bottle, care instructions cards.",
-    preloved:"Cleaning supplies, small repair tools, a display cloth.",
-    services:"Henna cones / wrapping paper / face paints (cosmetic-grade), wipes, a small mirror.",
-    other:"Whatever my project needs, listed honestly so my costs are real." }[cat] || "";
-  p.place = "My first sale will be a small, familiar place — a family gathering or a neighbourhood market in Al Dhannah — with my adult co-host beside me.";
-  p.helper = "My guardian will name the adult co-host at rung 4; the co-host stays with me the whole time and handles the money with me.";
+  p.customers = D.customers[cat] || D.customers.other;
+  p.special = D.special[cat] || D.special.other;
+  p.materials = D.materials[cat] || D.materials.other;
+  p.place = D.place;
+  p.helper = D.helper;
   const plan = {};
   PLAN_FIELDS.forEach(f => { plan[f] = { text:p[f], status:"draft" }; });
   return plan;
@@ -1890,13 +1945,14 @@ function renderHeader(){
 }
 function renderHero(){
   const el = document.getElementById("hero");
-  const done = rungsDoneCount(9);
+  const done = rungsDoneCount(10);
   const nextN = nextOpenRung();
+  const allDone = done === RUNG_COUNT;
   if (!S.started){
     el.innerHTML =
       '<div class="dark">' +
         '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">' +
-          '<span class="chipcount">' + ic("spark") + '<span style="text-align:start">' + esc(t("hero_kicker")) + '</span></span>' +
+          '<span class="chipcount">' + ic("rungs") + '<span style="text-align:start">' + esc(t("hero_kicker")) + '</span></span>' +
         '</div>' +
         '<div class="dline" aria-hidden="true"></div>' +
         '<h1>' + esc(t("hero_title")) + '</h1>' +
@@ -1917,7 +1973,7 @@ function renderHero(){
       '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between">' +
         '<span class="chipcount" id="hero-prog"></span>' +
         '<button type="button" class="btn amber" onclick="RIFAD.gotoRung(' + nextN + ')">' +
-          esc(t("hero_continue", { n: nextN, title: t("r" + nextN + "_t") })) + ic("arrow") + '</button>' +
+          esc(allDone ? t("hero_view_card") : t("hero_continue", { n: nextN, title: t("r" + nextN + "_t") })) + ic("arrow") + '</button>' +
       '</div>' +
     '</div>';
   const prog = t("hero_progress", { n: "§" });
@@ -1982,9 +2038,14 @@ function setLang(l){
   if (S.lang === l) return;
   S.lang = l;
   save();
-  if (Object.keys(S.plan).length === PLAN_FIELDS.length && ideaValid()){
-    /* keep plan as typed */
+  /* re-draft plan fields still in auto-draft status so they match the UI language */
+  if (Object.keys(S.plan).length === PLAN_FIELDS.length){
+    const fresh = draftPlan();
+    PLAN_FIELDS.forEach(f => {
+      if (S.plan[f] && S.plan[f].status === "draft") S.plan[f].text = fresh[f].text;
+    });
   }
+  save();
   renderAll();
   toast(t("toast_lang"));
 }
@@ -2266,7 +2327,7 @@ function r3HTML(){
             '<div><span>' + esc(t("r3_out_direct")) + '</span><b id="ro-direct">' + fmtAED(k.direct) + '</b></div>' +
             '<div><span>' + esc(t("r3_out_full")) + '</span><b id="ro-full">' + fmtAED(k.full) + '</b></div>' +
             '<div><span>' + esc(t("r3_out_margin")) + '</span><b id="ro-margin">' + esc(c.margin) + '%</b></div>' +
-            '<div><span>' + esc(t("r3_out_profit")) + '</span><b id="ro-profit">' + (k.price === null ? "—" : fmtAED(k.profit)) + '</b></div>' +
+            '<div><span>' + esc(t("r3_out_profit")) + '<small>' + esc(t("r3_profit_hint")) + '</small></span><b id="ro-profit">' + (k.price === null ? "—" : fmtAED(k.profit)) + '</b></div>' +
             '<div><span>' + esc(t("r3_out_breakeven")) + '</span><b id="ro-breakeven">' + (k.breakeven === null ? "—" : fmtNum(k.breakeven) + " " + t("r3_units_short")) + '</b></div>' +
             '<div><span>' + esc(t("r3_out_batchprofit")) + '</span><b id="ro-batchprofit">' + fmtAED(k.batchProfit) + '</b></div>' +
             '<div><span>' + esc(t("r3_out_half")) + '</span><b id="ro-half">' + fmtAED(k.halfProfit) + '</b></div>' +
@@ -2529,7 +2590,7 @@ function labelPreviewHTML(){
     '<div class="pl-alle">' + esc(alleLine) + '</div>' +
     '<div class="pl-line">' + esc(t("label_store_l")) + ': ' + esc(L.store || "…") + '</div>' +
     '<div class="pl-line">' + esc(t("label_net_l")) + ': ' + esc(L.net || "…") + '</div>' +
-    (L.showPrice && price !== null ? '<div class="pl-line"><b>' + esc(t("r3_price_l")) + ': <span class="mono">' + fmtAED(price) + '</span></b></div>' : "") +
+    (L.showPrice && price !== null ? '<div class="pl-line"><b>' + esc(t("label_price")) + ': <span class="mono">' + fmtAED(price) + '</span></b></div>' : "") +
     '<div class="pl-line">' + esc(t("label_madeby")) + ' ' + esc(L.made || "…") + (L.date ? ' · ' + esc(prettyDate(L.date)) : "") + '</div>' +
     '<div class="pl-foot">' + esc(t("label_foot")) + '</div>' +
   '</div>';
@@ -2927,14 +2988,15 @@ RIFAD.genAd = function(){
   const cat = tl("cat_" + S.idea.category)[0] || "";
   const em = (catById(S.idea.category) || {}).em || "✨";
   let txt;
+  const shortSpecial = special.length > 80 ? special.slice(0, 80).replace(/\s+\S*$/, "") + "…" : special;
   if (S.lang === "ar"){
-    if (_adStyle === 0) txt = em + " " + name + "\nجديد من مطبخنا في الظنّة!\n" + special + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + cohost + "\nمرّوا علينا وساعدونا نبدأ 💚";
-    else if (_adStyle === 1) txt = em + " " + name + " — بطعم التراث\nوصفة من بيت الظفرة، بخطوات جدّاتنا ومكونات طازجة.\n" + special + "\n" + priceLine + "\n" + cohost;
-    else txt = em + " " + name + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + special.slice(0, 80) + "\n" + cohost;
+    if (_adStyle === 0) txt = em + " " + name + "\nمشروع صغير من الظنّة!\n" + special + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + cohost + "\nمرّوا علينا وساعدونا نبدأ 💚";
+    else if (_adStyle === 1) txt = em + " " + name + " — من صانع صغير في الظفرة\n" + special + "\n" + priceLine + "\n" + cohost;
+    else txt = em + " " + name + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + shortSpecial + "\n" + cohost;
   } else {
-    if (_adStyle === 0) txt = em + " " + name + "\nFresh from our home kitchen in Al Dhannah!\n" + special + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + cohost + "\nCome say hi and support a young maker 💚";
-    else if (_adStyle === 1) txt = em + " " + name + " — a taste of home\nMade in Al Dhafra the way our grandmothers did it, with fresh ingredients.\n" + special + "\n" + priceLine + "\n" + cohost;
-    else txt = em + " " + name + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + special.slice(0, 80) + "\n" + cohost;
+    if (_adStyle === 0) txt = em + " " + name + "\nA small project from Al Dhannah!\n" + special + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + cohost + "\nCome say hi and support a young maker 💚";
+    else if (_adStyle === 1) txt = em + " " + name + " — from a young maker in Al Dhafra\n" + special + "\n" + priceLine + "\n" + cohost;
+    else txt = em + " " + name + "\n" + priceLine + (priceLine ? " · " : "") + cat + "\n" + shortSpecial + "\n" + cohost;
   }
   const out = document.getElementById("ad-out");
   if (out){
@@ -3010,7 +3072,7 @@ function printLabelDoc(){
     '<div class="pl-alle">' + esc(alleLine) + '</div>' +
     '<div class="pl-line">' + esc(t("label_store_l")) + ': ' + esc(L.store || "…") + '</div>' +
     '<div class="pl-line">' + esc(t("label_net_l")) + ': ' + esc(L.net || "…") + '</div>' +
-    (L.showPrice && price !== null ? '<div class="pl-line"><b>' + esc(t("r3_price_l")) + ': ' + esc(t("aed")) + ' ' + fmtNum(price) + '</b></div>' : "") +
+    (L.showPrice && price !== null ? '<div class="pl-line"><b>' + esc(t("label_price")) + ': ' + esc(t("aed")) + ' ' + fmtNum(price) + '</b></div>' : "") +
     '<div class="pl-line">' + esc(t("label_madeby")) + ' ' + esc(L.made || "…") + (L.date ? ' · ' + esc(prettyDate(L.date)) : "") + '</div>' +
     '<div class="pl-foot">' + esc(t("label_foot")) + '</div></div>';
   printDoc('<div class="plabels2" dir="' + (S.lang === "ar" ? "rtl" : "ltr") + '" style="font-family:inherit">' + one + one + '</div>');
@@ -3037,6 +3099,7 @@ async function drawShareCard(){
   const ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
   const AR = S.lang === "ar";
+  ctx.direction = AR ? "rtl" : "ltr";
   const OASIS_DEEP = "#063D33", OASIS = "#065C4D", TINT = "#CDE8E3", AMBER = "#F2A93B", DUNE = "#F4EFEB", WHITE = "#FFFFFF";
   ctx.fillStyle = OASIS_DEEP;
   ctx.fillRect(0, 0, W, H);
@@ -3069,13 +3132,14 @@ async function drawShareCard(){
   const badgeTxt = AR ? "جاهزية موثّقة · 10/10" : "RIFAD READY · 10/10";
   ctx.font = "500 34px 'DM Mono', monospace";
   const bw = ctx.measureText(badgeTxt).width;
+  const badgeX = AR ? W - 90 - (bw + 70) : 90;
   ctx.fillStyle = AMBER;
-  roundRect(ctx, 90, 380, bw + 70, 74, 37);
+  roundRect(ctx, badgeX, 380, bw + 70, 74, 37);
   ctx.fill();
   ctx.fillStyle = "#1B2420";
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
-  ctx.fillText(badgeTxt, 125, 418);
+  ctx.fillText(badgeTxt, badgeX + 35, 418);
   /* title */
   ctx.fillStyle = WHITE;
   ctx.textAlign = AR ? "right" : "left";
