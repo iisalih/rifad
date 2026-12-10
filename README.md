@@ -6,7 +6,7 @@ A bilingual (Arabic RTL / English LTR) single-file web app that guides children 
 
 ## Open it
 
-Open `rifad.html` in any modern browser — no server, no build step, no internet needed. Fonts (Outfit, DM Mono, IBM Plex Sans Arabic) are embedded, so the brand typography works offline.
+Open `index.html` in any modern browser — no server, no build step, no internet needed. Fonts (Outfit, DM Mono, IBM Plex Sans Arabic) are embedded, so the brand typography works offline.
 
 Everything the user types is saved only in that browser (localStorage). "Start over" erases it. Nothing is published, sent, or paid through RIFAD.
 
